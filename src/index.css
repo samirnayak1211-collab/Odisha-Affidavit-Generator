@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+.font-legal-heading {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+}
+
+.font-legal-serif {
+  font-family: 'Lora', 'Georgia', 'Times New Roman', serif;
+}
+
+.font-legal-sans {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+}
+
+/* Custom scrollbars for clean UI */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* A4 Sheet Dimensions */
+.a4-sheet-container {
+  width: 210mm;
+  min-height: 297mm;
+  height: auto;
+  box-sizing: border-box;
+  position: relative;
+  background-color: #ffffff;
+}
+
+/* Print Styles */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print,
+  nav,
+  header,
+  aside,
+  .form-panel,
+  .print-hide {
+    display: none !important;
+  }
+
+  .print-area-wrapper {
+    padding: 0 !important;
+    margin: 0 auto !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    width: 210mm !important;
+    min-height: 297mm !important;
+  }
+
+  .a4-sheet-container {
+    font-size: var(--print-font-size, 12pt) !important;
+    box-shadow: none !important;
+    width: 210mm !important;
+    min-height: 297mm !important;
+    max-width: 210mm !important;
+    margin: 0 auto !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    overflow: visible !important;
+    position: relative !important;
+    left: 0 !important;
+    right: 0 !important;
+  }
+
+  p, li, h1, h2, h3, h4, h5, h6, tr, td, th {
+    orphans: 3;
+    widows: 3;
+  }
+
+  .page-break {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+
+  .avoid-break {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  body:not(.print-with-stamp) .stamp-image-header {
+    display: none !important;
+  }
+
+  body.print-with-stamp .stamp-image-header {
+    display: block !important;
+  }
+}

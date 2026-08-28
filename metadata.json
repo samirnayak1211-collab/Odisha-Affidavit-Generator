@@ -1,0 +1,6 @@
+{
+  "name": "Smart CSC Affidavit Generator",
+  "description": "Professional Odisha State & All-India Affidavit Generator with e-District Digital Signatures (DSC), Revenue Tahasil attestation, Banking, and Corrections.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
